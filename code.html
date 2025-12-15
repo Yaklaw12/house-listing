@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>EstatePrime - Find Your Dream Home</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.7) 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .shimmer-effect {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        .bg-image {
+            background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAn2KCZqm57YdoRSodqySpmpvrLo7k8H-Mv5dGCnA1uJqLBEcT-e-E9KXw3ALOVKQ2_BBCuCBXImadiB6N0P7u16zGrWQvhg6-lFS5YwaNcG91SOxMLPwl5qftih1XGaBTh2oimHmKP89Qd614_l6A3d7qiIZvsLcNzz1GYUWi66D8kNoVN2lWb8D_rqTeknD5R9xOIU5sSd7CBJh9ROsZQZUWFfgtWuZg-H1K10vK3Mr2VTn1-t0NXr4mmOWPpa9nb0J6UVJcEX-w");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .primary-btn:hover {
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            transition: all 0.3s ease;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .search-input {
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+    <script>
+        // Add smooth scroll behavior
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255, 255, 255, 0.5);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#0d141b] dark:text-slate-100 antialiased overflow-x-hidden">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root">
+        <!-- Navigation -->
+        <header
+            class="sticky top-0 z-50 w-full bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-solid border-[#e7edf3] dark:border-gray-800">
+            <div class="layout-container flex h-full grow flex-col">
+                <div
+                    class="px-4 md:px-10 flex items-center justify-between whitespace-nowrap py-3 max-w-[1280px] mx-auto w-full">
+                    <div class="flex items-center gap-2 text-[#0d141b] dark:text-white">
+                        <div class="text-primary">
+                            <span class="material-symbols-outlined text-3xl">real_estate_agent</span>
+                        </div>
+                        <h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">EstatePrime</h2>
+                    </div>
+                    <div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+                        <nav class="flex items-center gap-6 lg:gap-9">
+                            <a class="text-[#0d141b] dark:text-slate-200 text-sm font-medium hover:text-primary transition-colors leading-normal"
+                                href="#home">Home</a>
+                            <a class="text-[#0d141b] dark:text-slate-200 text-sm font-medium hover:text-primary transition-colors leading-normal"
+                                href="#listings">Listings</a>
+                            <a class="text-[#0d141b] dark:text-slate-200 text-sm font-medium hover:text-primary transition-colors leading-normal"
+                                href="#testimonials">Testimonials</a>
+                            <a class="text-[#0d141b] dark:text-slate-200 text-sm font-medium hover:text-primary transition-colors leading-normal"
+                                href="#contact">Contact</a>
+                        </nav>
+
+                        <!-- Mobile Menu Icon (Placeholder for functionality) -->
+                        <div class="md:hidden flex items-center">
+                            <button class="text-[#0d141b] dark:text-white">
+                                <span class="material-symbols-outlined">menu</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+        </header>
+        <!-- Hero Section -->
+     <section class="w-full h-screen relative" id="home">
+  <div class="w-full h-full flex justify-center">
+    <div class="w-full max-w-[2280px] h-full">
+      <div class="h-full">
+
+        <!-- Hero Container -->
+        <div
+          class="relative h-screen w-full flex flex-col bg-cover bg-center bg-no-repeat overflow-hidden shadow-2xl bg-image">
+
+          <!-- Overlay Gradient -->
+          <div class="absolute inset-0 hero-gradient"></div>
+
+          <!-- Animated Background Elements -->
+          <div
+            class="absolute top-10 left-10 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl animate-float">
+          </div>
+          <div
+            class="absolute bottom-10 right-10 w-40 h-40 bg-purple-500/20 rounded-full blur-3xl animate-float delay-200">
+          </div>
+
+          <!-- Content Container -->
+          <div
+            class="relative z-10 flex flex-col items-center justify-center flex-1 px-6 md:px-12 text-center gap-8">
+
+            <!-- Badge -->
+            <div
+              class="inline-flex items-center gap-2 px-4 py-2 mt-4 rounded-full glass-effect opacity-0 animate-fade-in-up">
+              <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+              <span class="text-white text-sm font-medium">
+                1000+ Properties Available
+              </span>
+            </div>
+
+            <!-- Headings -->
+            <h1
+              class="text-white text-5xl md:text-7xl font-black leading-tight tracking-tight drop-shadow-2xl opacity-0 animate-fade-in-up delay-100">
+              Find Your Dream Home
+            </h1>
+
+            <h2
+              class="text-slate-100 text-lg md:text-2xl max-w-3xl drop-shadow-lg opacity-0 animate-fade-in-up delay-200">
+              Discover the perfect property in the most desirable neighborhoods with
+              our expert real estate agents and comprehensive listings.
+            </h2>
+
+            <!-- CTA Buttons -->
+            <div
+              class="flex flex-wrap gap-2 justify-center opacity-0 animate-fade-in-up delay-300">
+              <button
+                class="primary-btn flex items-center justify-center rounded-xl h-14 px-8 text-white font-bold group">
+                <span>Contact an Agent</span>
+                <svg xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform"
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+
+              <button
+                class="secondary-btn glass-effect flex items-center justify-center rounded-xl h-14 px-8 text-white font-bold group">
+                <span>View Listings</span>
+                <svg xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform"
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Stats -->
+            <div
+              class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mt-2 opacity-0 animate-fade-in-up delay-500">
+              <div class="glass-effect rounded-xl p-6">
+                <div class="text-4xl font-black text-white">500+</div>
+                <div class="text-slate-200 text-sm">Properties Sold</div>
+              </div>
+              <div class="glass-effect rounded-xl p-6">
+                <div class="text-4xl font-black text-white">50+</div>
+                <div class="text-slate-200 text-sm">Expert Agents</div>
+              </div>
+              <div class="glass-effect rounded-xl p-6">
+                <div class="text-4xl font-black text-white">98%</div>
+                <div class="text-slate-200 text-sm">Client Satisfaction</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Feature Bar -->
+          <div class="relative z-10 px-6 pb-8 mt-4">
+            <div class="glass-effect rounded-xl p-6 mx-auto max-w-5xl">
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <span class="text-white font-semibold">Premium Homes</span>
+                <span class="text-white font-semibold">Prime Locations</span>
+                <span class="text-white font-semibold">Best Prices</span>
+                <span class="text-white font-semibold">Trusted Service</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+        <!-- Featured Listings Section -->
+        <section class="w-full py-10" id="listings">
+            <div class="px-4 md:px-10 flex flex-1 justify-center">
+                <div class="flex flex-col max-w-[1280px] w-full">
+                    <div class="flex items-center justify-between px-4 mb-6">
+                        <h2
+                            class="text-[#0d141b] dark:text-white text-[28px] font-bold leading-tight tracking-[-0.015em]">
+                            Featured Listings</h2>
+                        <a class="text-primary font-medium hover:underline flex items-center gap-1" href="#">
+                            View all <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 px-4">
+                        <!-- Card 1 -->
+                        <div class="@container flex flex-col h-full">
+                            <div
+                                class="flex flex-col items-stretch justify-start rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 bg-white dark:bg-[#1a2632] h-full overflow-hidden border border-slate-100 dark:border-gray-800">
+                                <div class="w-full bg-center bg-no-repeat aspect-video bg-cover relative group"
+                                    data-alt="Modern white villa with a pool in Beverly Hills"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCUVDs9akoYbYhoqs9zt75h2Ty51pqXSieaPF8kDf4ZJn0FJvl2SaV7gDu7EepV5vYIBHTFOVYJTzdJ_bCAApy_Zd_fo1wpqx8JTL0qfH6VtD0HIlw32zcJAIoWFyeqEp2-o8NkQjpA62pXBOvq5_WKtHHbSocOT_ByBkuN6y1RiBfeNUHPKigtpLG1UkuvsFvjR6AHeuj8CRA8xINSO9VLF6zO4STYNptbO-qdczMgkOlGNtZpLRGgI9O6EVwsUQdHP96o_PeXqaQ");'>
+                                    <div
+                                        class="absolute top-3 left-3 bg-white/90 dark:bg-black/80 px-2 py-1 rounded text-xs font-bold uppercase tracking-wider text-[#0d141b] dark:text-white">
+                                        For Sale</div>
+                                </div>
+                                <div class="flex w-full grow flex-col justify-between gap-1 p-5">
+                                    <div>
+                                        <div class="flex justify-between items-start">
+                                            <p
+                                                class="text-primary text-xl font-bold leading-tight tracking-[-0.015em] mb-1">
+                                                $850,000</p>
+                                            <button class="text-slate-400 hover:text-red-500 transition-colors">
+                                                <span class="material-symbols-outlined">favorite</span>
+                                            </button>
+                                        </div>
+                                        <p class="text-[#0d141b] dark:text-white text-lg font-bold leading-tight mb-1">
+                                            Modern Villa</p>
+                                        <div class="flex items-center gap-1 mb-4 text-[#4c739a] dark:text-slate-400">
+                                            <span class="material-symbols-outlined text-[18px]">location_on</span>
+                                            <p class="text-sm font-normal">Beverly Hills, CA</p>
+                                        </div>
+                                    </div>
+                                    <div class="border-t border-slate-100 dark:border-gray-700 pt-4 mt-auto">
+                                        <div
+                                            class="flex items-center justify-between text-[#4c739a] dark:text-slate-400 text-sm">
+                                            <div class="flex items-center gap-1" title="Bedrooms">
+                                                <span class="material-symbols-outlined text-[18px]">bed</span>
+                                                <span>4 Beds</span>
+                                            </div>
+                                            <div class="flex items-center gap-1" title="Bathrooms">
+                                                <span class="material-symbols-outlined text-[18px]">bathtub</span>
+                                                <span>3 Baths</span>
+                                            </div>
+                                            <div class="flex items-center gap-1" title="Square Footage">
+                                                <span class="material-symbols-outlined text-[18px]">square_foot</span>
+                                                <span>2,500 sqft</span>
+                                            </div>
+                                        </div>
+                                        <button
+                                            class="mt-4 w-full flex items-center justify-center rounded-lg h-9 px-4 bg-primary/10 hover:bg-primary/20 text-primary text-sm font-bold transition-colors">
+                                            Contact Us
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="@container flex flex-col h-full">
+                            <div
+                                class="flex flex-col items-stretch justify-start rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 bg-white dark:bg-[#1a2632] h-full overflow-hidden border border-slate-100 dark:border-gray-800">
+                                <div class="w-full bg-center bg-no-repeat aspect-video bg-cover relative group"
+                                    data-alt="Cozy cottage surrounded by green trees in Portland"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAw-US9A9DkRyt1jBRqHRzTiNH4Vgs5fYUytZO8lscg07ebXfPVJLEtvZDaOig1x7lpmSjuz5eQHEUbll2N7JFvhszUXqnmLXdVMvGrQjNI354YUyl0UqNWJ-SmayB7VUuvNNHvovrru1Nb45NSJJEwfbfKVkL4ya2FzJwmaWOVXfgclzhu1maE88RSrkojztaXnovNGOSwkN0qrkFBRa2J_yCkluU9v_APxjinMCFb0JC0WigzNca14heJsQJv-5gwUiJASRHB7pg");'>
+                                    <div
+                                        class="absolute top-3 left-3 bg-white/90 dark:bg-black/80 px-2 py-1 rounded text-xs font-bold uppercase tracking-wider text-[#0d141b] dark:text-white">
+                                        New</div>
+                                </div>
+                                <div class="flex w-full grow flex-col justify-between gap-1 p-5">
+                                    <div>
+                                        <div class="flex justify-between items-start">
+                                            <p
+                                                class="text-primary text-xl font-bold leading-tight tracking-[-0.015em] mb-1">
+                                                $620,000</p>
+                                            <button class="text-slate-400 hover:text-red-500 transition-colors">
+                                                <span class="material-symbols-outlined">favorite</span>
+                                            </button>
+                                        </div>
+                                        <p class="text-[#0d141b] dark:text-white text-lg font-bold leading-tight mb-1">
+                                            Cozy Cottage</p>
+                                        <div class="flex items-center gap-1 mb-4 text-[#4c739a] dark:text-slate-400">
+                                            <span class="material-symbols-outlined text-[18px]">location_on</span>
+                                            <p class="text-sm font-normal">Portland, OR</p>
+                                        </div>
+                                    </div>
+                                    <div class="border-t border-slate-100 dark:border-gray-700 pt-4 mt-auto">
+                                        <div
+                                            class="flex items-center justify-between text-[#4c739a] dark:text-slate-400 text-sm">
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[18px]">bed</span>
+                                                <span>3 Beds</span>
+                                            </div>
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[18px]">bathtub</span>
+                                                <span>2 Baths</span>
+                                            </div>
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[18px]">square_foot</span>
+                                                <span>1,800 sqft</span>
+                                            </div>
+                                        </div>
+                                        <button
+                                            class="mt-4 w-full flex items-center justify-center rounded-lg h-9 px-4 bg-primary/10 hover:bg-primary/20 text-primary text-sm font-bold transition-colors">
+                                            Contact us
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="@container flex flex-col h-full">
+                            <div
+                                class="flex flex-col items-stretch justify-start rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 bg-white dark:bg-[#1a2632] h-full overflow-hidden border border-slate-100 dark:border-gray-800">
+                                <div class="w-full bg-center bg-no-repeat aspect-video bg-cover relative group"
+                                    data-alt="Sleek modern apartment building in downtown"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB7XFCXRA_QNqofUqglN9XBiG-UmuKzMUGLp4HypBGyBWk0TGeYyIit-qaz4a1vD5fcVooV6ZdZqTGFBIuR4a8fJ5ZJB3C82hdEJKaWWa9DCA_bwMZ-2nzXYYtJKKLb91RgwcThvlFpAb21IWhXi8M7RAOvKam1mE3vPTAcNj9omYhLxnku-Pv6_HipyVcI1vvjXMz3OcdnOwF2egYD6mSjYHtqGbqGqol-rcxBVXkLG4CMNgLFY9wxOcC6_oBsxQHGS0pkOZmYRyM");'>
+                                    <div
+                                        class="absolute top-3 left-3 bg-white/90 dark:bg-black/80 px-2 py-1 rounded text-xs font-bold uppercase tracking-wider text-[#0d141b] dark:text-white">
+                                        Featured</div>
+                                </div>
+                                <div class="flex w-full grow flex-col justify-between gap-1 p-5">
+                                    <div>
+                                        <div class="flex justify-between items-start">
+                                            <p
+                                                class="text-primary text-xl font-bold leading-tight tracking-[-0.015em] mb-1">
+                                                $450,000</p>
+                                            <button class="text-slate-400 hover:text-red-500 transition-colors">
+                                                <span class="material-symbols-outlined">favorite</span>
+                                            </button>
+                                        </div>
+                                        <p class="text-[#0d141b] dark:text-white text-lg font-bold leading-tight mb-1">
+                                            Downtown Loft</p>
+                                        <div class="flex items-center gap-1 mb-4 text-[#4c739a] dark:text-slate-400">
+                                            <span class="material-symbols-outlined text-[18px]">location_on</span>
+                                            <p class="text-sm font-normal">Seattle, WA</p>
+                                        </div>
+                                    </div>
+                                    <div class="border-t border-slate-100 dark:border-gray-700 pt-4 mt-auto">
+                                        <div
+                                            class="flex items-center justify-between text-[#4c739a] dark:text-slate-400 text-sm">
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[18px]">bed</span>
+                                                <span>2 Beds</span>
+                                            </div>
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[18px]">bathtub</span>
+                                                <span>2 Baths</span>
+                                            </div>
+                                            <div class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[18px]">square_foot</span>
+                                                <span>1,200 sqft</span>
+                                            </div>
+                                        </div>
+                                        <button
+                                            class="mt-4 w-full flex items-center justify-center rounded-lg h-9 px-4 bg-primary/10 hover:bg-primary/20 text-primary text-sm font-bold transition-colors">
+                                            Contact Us
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Testimonials Section -->
+        <section class="w-full py-16 bg-white dark:bg-[#15202b]" id="testimonials">
+            <div class="px-4 md:px-10 flex flex-1 justify-center">
+                <div class="flex flex-col max-w-[1280px] w-full items-center">
+                    <div class="text-center mb-12 max-w-2xl">
+                        <h2
+                            class="text-[#0d141b] dark:text-white text-3xl font-bold leading-tight tracking-[-0.015em] mb-4">
+                            Trusted by Thousands</h2>
+                        <p class="text-[#4c739a] dark:text-slate-400 text-lg">We've helped countless families find
+                            their
+                            dream home. Here is what they have to say about their experience with EstatePrime.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full px-4">
+                        <!-- Review 1 -->
+                        <div class="bg-background-light dark:bg-[#1e2c3a] p-8 rounded-xl relative">
+                            <div class="text-primary mb-4">
+                                <span class="material-symbols-outlined text-4xl">format_quote</span>
+                            </div>
+                            <p class="text-[#0d141b] dark:text-slate-200 text-base leading-relaxed mb-6 italic">"The
+                                team at EstatePrime made buying our first home incredibly easy. They walked us
+                                through
+                                every step and found us a gem in a competitive market."</p>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-gray-300 rounded-full bg-cover bg-center"
+                                    data-alt="Portrait of Sarah Johnson"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCz6vufnyNLXgUgwHVU7jKerCpoEj78hvyXubLVYD_XNjBx6jvC3hdVvYnLx9B1Tqyu4QlfNghJMr6cdCXzTS47FcgjPKBsloLX30R2BYN_Oe43as8GVx0M3vSEuhws1hr5jd9mrwRb2FiKxDLzg2bb66rkc8SaQLL3q9wK3A8AeGHz4PvpbFhu19YDwuJjJDBNPEHPAWKM6H3LaKkDzuFxzJfUPgOUlayr9RfmprCCZLBYlcj9a3rKZpDzltA06Z9lWHR-i6e85k0");'>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-[#0d141b] dark:text-white">Sarah Johnson</p>
+                                    <p class="text-xs text-[#4c739a] dark:text-slate-500">Homeowner in Austin</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 2 -->
+                        <div class="bg-background-light dark:bg-[#1e2c3a] p-8 rounded-xl relative">
+                            <div class="text-primary mb-4">
+                                <span class="material-symbols-outlined text-4xl">format_quote</span>
+                            </div>
+                            <p class="text-[#0d141b] dark:text-slate-200 text-base leading-relaxed mb-6 italic">"I
+                                was
+                                impressed by their professionalism and dedication. They sold my property within two
+                                weeks at a price higher than I expected."</p>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-gray-300 rounded-full bg-cover bg-center"
+                                    data-alt="Portrait of Michael Chen"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDKWi5FlBekl2gy0HmzSkeX-HnSeGUgpK4D56GliEcmAMK_o-cprQKMRqCLnB2Uq7bt_M-kC-X48JbQlCEq_77q76NGImpjeBqwDfliOAu10tOJVENSYfaYGMZYWSksOhTkvuKXaBr4HLeXdNqGtuiCJxoA7__uCwNsRxwP3cKUPWOBy1arFm8gjl7uBOgMqin6DobKyrO-3owaKE9Rs6kjY3RVS-fuIjTebAb5xJg1vQQQ1yMnyfXlpLMCFC4FQ4Tb-kE0_tDwmc4");'>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-[#0d141b] dark:text-white">Michael Chen</p>
+                                    <p class="text-xs text-[#4c739a] dark:text-slate-500">Seller in San Francisco
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 3 -->
+                        <div class="bg-background-light dark:bg-[#1e2c3a] p-8 rounded-xl relative">
+                            <div class="text-primary mb-4">
+                                <span class="material-symbols-outlined text-4xl">format_quote</span>
+                            </div>
+                            <p class="text-[#0d141b] dark:text-slate-200 text-base leading-relaxed mb-6 italic">
+                                "Outstanding service from start to finish. Their agents are knowledgeable,
+                                responsive,
+                                and truly care about finding the right fit for you."</p>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-gray-300 rounded-full bg-cover bg-center"
+                                    data-alt="Portrait of Emily Davis"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCt49k9-siSNFlFv29U6lOFMnuIjc0DiU9Z2-0gAf1LAeIz1lLdQoMH7OmYqpWXPMzVGQWY6lON2owBNtpfzj7uTiNKA56vEj3_mySbqM6UHxz4UIjhEHAOG4bFDs40NpEo3GRBkhVymwUU-uKsop5_7TqGhJxtslQxEqw_Mp-HIyngkBfCqDO8aI2dcyd2SyQ1c8iG70MMKoUv1pDuBY4NODj_p4R4W6YK3YpGBwlYNSfxxUHiMl1FecHJxuNoN53ccUqJIFv9d4E");'>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-[#0d141b] dark:text-white">Emily Davis</p>
+                                    <p class="text-xs text-[#4c739a] dark:text-slate-500">Investor in Miami</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Section -->
+        <section class="w-full py-16" id="contact">
+            <div class="px-4 md:px-10 flex flex-1 justify-center">
+                <div class="flex flex-col lg:flex-row max-w-[1280px] w-full gap-12 px-4">
+                    <!-- Contact Info -->
+                    <div class="flex flex-col gap-6 lg:w-1/2">
+                        <h2 class="text-[#0d141b] dark:text-white text-3xl font-bold leading-tight tracking-[-0.015em]">
+                            Get in Touch</h2>
+                        <p class="text-[#4c739a] dark:text-slate-400 text-lg mb-4">Have questions about a property
+                            or
+                            want to list your home? Our team is here to help you every step of the way.</p>
+                        <div class="flex flex-col gap-6">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                    <span class="material-symbols-outlined">location_on</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-[#0d141b] dark:text-white font-bold text-lg">Visit Us</h3>
+                                    <p class="text-[#4c739a] dark:text-slate-400">123 Real Estate Blvd, Suite
+                                        100<br />Beverly Hills, CA 90210</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                    <span class="material-symbols-outlined">call</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-[#0d141b] dark:text-white font-bold text-lg">Call Us</h3>
+                                    <p class="text-[#4c739a] dark:text-slate-400">Mon-Fri from 8am to 5pm.<br />+1
+                                        (555)
+                                        123-4567</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                    <span class="material-symbols-outlined">mail</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-[#0d141b] dark:text-white font-bold text-lg">Email Us</h3>
+                                    <p class="text-[#4c739a] dark:text-slate-400">Send us your query
+                                        anytime.<br />hello@estateprime.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Contact Form -->
+                    <div
+                        class="lg:w-1/2 bg-white dark:bg-[#1a2632] p-8 rounded-xl shadow-sm border border-slate-100 dark:border-gray-800">
+                        <form class="flex flex-col gap-5">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[#0d141b] dark:text-slate-200 text-sm font-medium" for="name">Full
+                                    Name</label>
+                                <input
+                                    class="h-12 w-full rounded-lg border border-[#e7edf3] dark:border-gray-700 bg-slate-50 dark:bg-gray-900 px-4 text-[#0d141b] dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
+                                    id="name" placeholder="John Doe" type="text" />
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[#0d141b] dark:text-slate-200 text-sm font-medium" for="email">Email
+                                    Address</label>
+                                <input
+                                    class="h-12 w-full rounded-lg border border-[#e7edf3] dark:border-gray-700 bg-slate-50 dark:bg-gray-900 px-4 text-[#0d141b] dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
+                                    id="email" placeholder="john@example.com" type="email" />
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[#0d141b] dark:text-slate-200 text-sm font-medium"
+                                    for="message">Message</label>
+                                <textarea
+                                    class="w-full rounded-lg border border-[#e7edf3] dark:border-gray-700 bg-slate-50 dark:bg-gray-900 p-4 text-[#0d141b] dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow resize-none"
+                                    id="message" placeholder="I'm interested in..." rows="4"></textarea>
+                            </div>
+                            <button
+                                class="mt-2 flex w-full cursor-pointer items-center justify-center rounded-lg h-12 px-4 bg-primary hover:bg-blue-600 transition-colors text-slate-50 text-base font-bold"
+                                type="button">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer class="w-full bg-[#0d141b] text-slate-300 py-12">
+            <div class="px-4 md:px-10 flex justify-center">
+                <div class="max-w-[1280px] w-full px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Brand -->
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-2 text-white">
+                            <span class="material-symbols-outlined text-2xl text-primary">real_estate_agent</span>
+                            <h2 class="text-xl font-bold">EstatePrime</h2>
+                        </div>
+                        <p class="text-sm leading-relaxed text-slate-400">We provide a complete service for the
+                            sale,
+                            purchase, or rental of real estate. We have been operating more than 10 years.</p>
+                        <div class="flex gap-4 mt-2">
+                            <a class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-800 hover:bg-primary transition-colors text-white"
+                                href="#">
+                                <span class="text-xs font-bold">FB</span>
+                            </a>
+                            <a class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-800 hover:bg-primary transition-colors text-white"
+                                href="#">
+                                <span class="text-xs font-bold">TW</span>
+                            </a>
+                            <a class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-800 hover:bg-primary transition-colors text-white"
+                                href="#">
+                                <span class="text-xs font-bold">IG</span>
+                            </a>
+                            <a class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-800 hover:bg-primary transition-colors text-white"
+                                href="#">
+                                <span class="text-xs font-bold">LN</span>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Links -->
+                    <div class="flex flex-col gap-4">
+                        <h3 class="text-white font-bold text-lg">Company</h3>
+                        <div class="flex flex-col gap-2">
+                            <a class="hover:text-primary transition-colors" href="#">About Us</a>
+                            <a class="hover:text-primary transition-colors" href="#">Careers</a>
+                            <a class="hover:text-primary transition-colors" href="#">Services</a>
+                            <a class="hover:text-primary transition-colors" href="#">Blog</a>
+                            <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                        </div>
+                    </div>
+                    <!-- Links -->
+                    <div class="flex flex-col gap-4">
+                        <h3 class="text-white font-bold text-lg">Contact</h3>
+                        <div class="flex flex-col gap-2">
+                            <a class="hover:text-primary transition-colors" href="#">Help/FAQ</a>
+                            <a class="hover:text-primary transition-colors" href="#">Press</a>
+                            <a class="hover:text-primary transition-colors" href="#">Affiliates</a>
+                            <a class="hover:text-primary transition-colors" href="#">Partners</a>
+                        </div>
+                    </div>
+                    <!-- Map/Visual -->
+                    <div class="flex flex-col gap-4">
+                        <h3 class="text-white font-bold text-lg">Our Location</h3>
+                        <div class="w-full aspect-[4/3] rounded-lg bg-slate-800 bg-cover bg-center"
+                            data-location="Los Angeles"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA-AN-hlVe26pby25d8DZdBksrVevrokRVo_R--ok2JfXihGdxW1iQbfrOviEJIprbN1hx5F4grJi0BJsXKc37eL-y0jGGcfz1TDnH8xZ-CZ-F2b9czxGUkPuGv8Pb6XSrfhP2hhVkd1AGD8X_0KVLEhorbvKC2uNMQlxQ2xkuVB3A1Cz9Aamctv42Fjv4mxk9L8WCHbDhgLFcLoLI7y4Y0aWpdZiiCBFLDvxQ3Woad199RjDi5Bx3fxzi6teqPebuqxJYVC3w4GZc");'>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-slate-800 pt-8 text-center text-sm text-slate-500">
+                <p>© 2024 EstatePrime. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
